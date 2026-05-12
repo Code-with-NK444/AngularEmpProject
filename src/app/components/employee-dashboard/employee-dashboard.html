@@ -1,0 +1,50 @@
+<div class="main-container">
+
+  <div class="employee-list-box">
+
+    <h2>Employee List</h2>
+
+    <div
+      class="employee-item"
+      *ngFor="let employee of employees"
+      (click)="selectEmployee(employee)"
+      [class.selected]="selectedEmployee?.name === employee.name">
+      
+      {{ employee.name }}
+
+    </div>
+
+  </div>
+
+  <div class="employee-details-box">
+
+    <h2>Employee Details</h2>
+
+    <div *ngIf="selectedEmployee">
+
+      <p>
+        <strong>ID :</strong>
+        {{ selectedEmployee.id }}
+      </p>
+
+      <p>
+        <strong>Name :</strong>
+        {{ selectedEmployee.name }}
+      </p>
+
+      <p>
+        <strong>Email :</strong>
+        {{ selectedEmployee.mail }}
+      </p>
+
+    </div>
+
+    <div *ngIf="!selectedEmployee">
+
+      Select employee from left side
+
+    </div>
+
+  </div>
+
+</div>
